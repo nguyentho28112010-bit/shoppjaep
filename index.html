@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head></head>
+<meta    charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>minhhieu</title>
+
+<style>
+    /* ===== PRODUCTS ANIMATION ===== */
+#products{
+    animation: productsFade 0.9s ease;
+}
+
+@keyframes productsFade{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.98);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* animation từng card */
+#products .card{
+    animation: cardUp .7s ease both;
+}
+
+#products .card:nth-child(1){animation-delay:.05s}
+#products .card:nth-child(2){animation-delay:.12s}
+#products .card:nth-child(3){animation-delay:.18s}
+#products .card:nth-child(4){animation-delay:.25s}
+#products .card:nth-child(5){animation-delay:.32s}
+#products .card:nth-child(6){animation-delay:.38s}
+#products .card:nth-child(7){animation-delay:.45s}
+
+@keyframes cardUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+    /* ===== HOT BADGE ===== */
+.hot-badge{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:linear-gradient(135deg,#ffcc00,#ff3300);
+    color:#000;
+    font-weight:bold;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+    animation:hotPulse 1.4s infinite;
+    z-index:5;
+}
+
+@keyframes hotPulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+    100%{transform:scale(1)}
+}
+
+.card{position:relative}
+
+/* ===== DEMO BUTTON ===== */
+.demo-btn{
+    display:block;
+    margin:10px auto 6px;
+    padding:8px 22px;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#00ffe1,#0066ff);
+    box-shadow:0 8px 20px rgba(0,102,255,.4);
+    transition:.3s;
+}
+
+.demo-btn:hover{
+    transform:scale(1.08);
+}
+
+/* ===== DEMO POPUP ===== */
+.demo-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.demo-box{
+    width:80%;
+    max-width:720px;
+    animation:menuZoom .3s ease;
+}
+
+.demo-box img,
+.demo-box video{
+    width:100%;
+    border-radius:16px;
+}
+    /* ===== NÚT MUA NGAY ===== */
+.buy-btn{
+    margin:12px auto 0;
+    display:block;
+    padding:10px 26px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    box-shadow:0 8px 20px rgba(255,75,43,.45);
+    animation:floatBtn 2.5s infinite;
+    transition:.3s;
+}
+
+.buy-btn:hover{
+    transform:translateY(-4px) scale(1.08);
+    box-shadow:0 15px 30px rgba(255,75,43,.65);
+}
+
+.buy-btn:active{
+    transform:scale(.92);
+}
+
+@keyframes floatBtn{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+    100%{transform:translateY(0)}
+}
+
+/* ===== MENU ===== */
+.buy-menu{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.menu-box{
+    background:#111;
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+    min-width:240px;
+    animation:menuZoom .3s ease;
+}
+
+.menu-box h4{
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.menu-box button{
+    width:100%;
+    margin:8px 0;
+    padding:11px;
+    border:none;
+    border-radius:14px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    color:#fff;
+    transition:.3s;
+}
+
+.menu-box button:hover{
+    transform:scale(1.07);
+}
+
+.menu-box .close{
+    background:#444;
+}
+
+@keyframes menuZoom{
+    from{transform:scale(.6);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+   /* ===== SNOW EFFECT FOR HOME + PRODUCTS ===== */
+#home, #products{
+    position:relative;
+    overflow:hidden;
+}
+
+.snow{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+}
+
+/* 2 lớp tuyết */
+.snow::before,
+.snow::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+        radial-gradient(3px 3px at 30% 70%, #e97bff, transparent),
+        radial-gradient(2px 2px at 50% 40%, #fff, transparent),
+        radial-gradient(3px 3px at 70% 10%, #82ecff, transparent),
+        radial-gradient(2px 2px at 90% 60%, #fff, transparent);
+    background-size:300px 300px;
+    animation:snowFall 14s linear infinite;
+    opacity:0.6;
+}
+
+.snow::after{
+    animation-duration:20s;
+    opacity:0.4;
+}
+
+@keyframes snowFall{
+    from{transform:translateY(-100%)}
+    to{transform:translateY(100%)}
+}
+/* ===== HOME BUTTON PRO ===== */
+.home-btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:32px;
+    padding:16px 42px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#00f5ff,#0066ff);
+    color:#000;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:2px;
+    text-decoration:none;
+    text-transform:uppercase;
+    overflow:hidden;
+    box-shadow:
+        0 0 25px rgba(0,245,255,0.7),
+        0 0 60px rgba(0,102,255,0.4);
+    transition:0.35s ease;
+}
+
+/* ánh sáng chạy */
+.home-btn::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,255,255,0.9),
+        transparent 70%
+    );
+    transform:translateX(-100%);
+    transition:0.6s;
+}
+
+.home-btn:hover::before{
+    transform:translateX(100%);
+}
+
+/* hover */
+.home-btn:hover{
+    transform:scale(1.12);
+    box-shadow:
+        0 0 40px rgba(0,245,255,1),
+        0 0 90px rgba(0,102,255,0.7);
+}
+
+/* nhịp nhẹ */
+.home-btn{
+    animation:btnPulse 2.5s infinite;
+}
+
+@keyframes btnPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+}
+
+/* icon mũi tên */
+.home-btn::after{
+    content:"➜";
+    font-size:18px;
+    transition:0.3s;
+}
+
+.home-btn:hover::after{
+    transform:translateX(6px);
+}
+/* ===== HOME UPGRADE – FULL EFFECT ===== */
+#home{
+    background: radial-gradient(circle at top,#0f2027,#050505 70%);
+    color:#e6faff;
+    animation: fadeIn 1.2s ease;
+}
+
+#home .hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+/* ===== GLOW TEXT ===== */
+#home h1{
+    font-size:52px;
+    letter-spacing:3px;
+    color:#00eaff;
+    text-shadow:
+        0 0 10px rgba(0,234,255,0.6),
+        0 0 25px rgba(0,234,255,0.4),
+        0 0 40px rgba(0,234,255,0.2);
+    animation: glow 3s ease-in-out infinite;
+}
+
+#home p{
+    line-height:1.9;
+    opacity:0.9;
+    animation: fadeUp 1.3s ease;
+}
+
+#home h3{
+    margin-top:18px;
+    font-weight:normal;
+    letter-spacing:1px;
+    color:#9ffaff;
+    animation: fadeUp 1.5s ease;
+}
+
+/* ===== OVERLAY DARK CYBER ===== */
+.home-overlay{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(120deg,rgba(0,234,255,0.08),transparent 60%),
+        rgba(0,0,0,0.45);
+    z-index:-1;
+}
+
+/* ===== IMAGE DESIGNER STYLE ===== */
+#home img{
+    width:380px;
+    border-radius:22px;
+    box-shadow:
+        0 0 25px rgba(0,234,255,0.25),
+        0 20px 50px rgba(0,0,0,0.7);
+    animation: float 3.5s ease-in-out infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-14px)}
+}
+
+@keyframes glow{
+    0%,100%{text-shadow:0 0 10px rgba(0,234,255,0.5)}
+    50%{text-shadow:0 0 30px rgba(0,234,255,0.9)}
+}
+
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    #home .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    #home img{
+        width:300px;
+    }
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff}
+
+/* ===== HEADER ===== */
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:#000;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.logo{font-weight:bold;font-size:20px}
+nav{display:flex;gap:20px}
+
+/* menu animation */
+nav a{
+    color:#fff;
+    text-decoration:none;
+    padding:6px 12px;
+    border-radius:8px;
+    position:relative;
+    overflow:hidden;
+    transition:.3s;
+}
+nav a:hover{background:#90dfff;color:#000}
+nav a:active{transform:scale(.92)}
+nav a::after{
+    content:"";
+    position:absolute;
+    top:50%;left:50%;
+    width:0;height:0;
+    background:rgba(255,255,255,.35);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+}
+nav a.clicked::after{
+    width:180px;height:180px;
+    transition:.4s;
+}
+/* ánh sáng chạy */
+.home-btn::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,255,255,0.9),
+        transparent 70%
+    );
+    transform:translateX(-100%);
+    transition:0.6s;
+}
+
+.home-btn:hover::before{
+    transform:translateX(100%);
+}
+
+/* hover */
+.home-btn:hover{
+    transform:scale(1.12);
+    box-shadow:
+        0 0 40px rgba(0,245,255,1),
+        0 0 90px rgba(0,102,255,0.7);
+}
+
+/* nhịp nhẹ */
+.home-btn{
+    animation:btnPulse 2.5s infinite;
+}
+
+@keyframes btnPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+}
+/* ===== SEARCH ===== */
+.search{
+    background:#fff;
+    padding:5px 15px;
+    border-radius:20px;
+}
+.search input{
+    background:none;
+    border:none;
+    outline:none;
+}
+
+/* ===== SECTIONS ===== */
+section{display:none}
+section.active{display:block}
+
+/* ===== HOME ===== */
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:60px 40px;
+}
+.hero img{width:100%;border-radius:15px}
+.stats{
+    display:flex;
+    gap:30px;
+    margin:20px 0;
+}
+
+/* ===== PRODUCTs ===== */
+.products{padding:60px 40px}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+.card{
+    background:#111;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(255,255,255,.1);
+}
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* ===== LOGIN ===== */
+.login-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+.login-box{
+    background:#ff9cf5;
+    padding:25px;
+    border-radius:15px;
+    width:300px;
+    animation:popup .3s;
+}
+.login-box input{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+}
+.login-box button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+@keyframes popup{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+@media(max-width:768px){
+    .hero{grid-template-columns:1fr;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PROJECT BY MHIEU.AEP</div>
+    <div class="search">
+        <input placeholder="Search mirrors...">
+    </div>
+    <nav>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="products">Products</a>
+        <a href="#" id="loginBtn">Login</a>
+    </nav>
+</header>
+
+<!-- HOME (ĐÃ FIX) -->
+<section id="home" class="active">
+    <div class="snow"></div>
+    <div class="hero">
+        <div>
+            <div class="home-overlay"></div>
+            <h1>MINH HIẾU.AEP</h1>
+            <p>
+                ᴋʜᴏ ʟᴜ̛ᴜ ᴛʀᴜ̛̃ ᴀʟʟ ᴄᴀ́ᴄ ᴘʀᴏᴊᴇᴄᴛ ᴄᴜ̉ᴀ ᴍʜɪᴇᴜ.ᴀᴇᴘ<br>
+                ᴜ̉ɴɢ ʜᴏ̣̂ ᴛᴜɪ ʙᴀ̆̀ɴɢ ᴄᴀ́ᴄʜ ᴛʜᴜᴇ̂ ʀᴇɴᴅᴇʀ ʜᴏᴀ̣̆ᴄ ᴍᴜᴀ ᴘᴊ<br>
+                ᴘʀᴏᴊᴇᴄᴛ ᴅᴏ ᴛᴏ̂ɪ ᴛᴀ̣ᴏ / ʀᴇᴍᴀᴋᴇ – ɴʜᴏ̛́ ᴆᴇ̂̉ ᴄʀᴇ ❤️<br>
+            </p>
+            <h3>TIKTOK 150K – SNAPSHOT 21K </h3>
+            <h3>FACEBOOK 24/24 – INSTA 10H–22H</h3>
+            </p>
+            <!-- NÚT CHUYỂN TRANG / LINK -->
+              <a 
+              href="https://drive.google.com/drive/folders/1749vtWeqRS1dZdWs389GTYRsJxp992Kl" target="_blank" class="home-btn">
+              DONATE
+            </a>
+        </div>
+        <div class="home-images">
+             <img src="img/77.jpg" alt="Image 1">
+             <img src="https://i.pinimg.com/1200x/ed/bd/32/edbd32c82f682c48c5c511b774b5d1b5.jpg">            </div>   
+</section>
+<!-- PRODUCTS -->
+<section id="products">
+<div class="snow"></div>
+    <div class="products">
+        <div class="grid">
+            <div class="card"   >
+                <img src="https://i.pinimg.com/1200x/22/90/27/229027edeabcd835c429ebf8d990f707.jpg">
+                <h3>ĐỊA NGỤC TRẦN GIAN</h3>
+                 </p>
+                <h3>150k render 15k </h3>
+                </p>
+            <div class="card">
+           </div>
+                <img src="https://i.pinimg.com/1200x/64/8f/dd/648fddf7c6f0f108e191a868aaadaebd.jpg">
+                <h3>HẸN HÒ NHƯNG KHÔNG YÊU</h3>
+                <h3>235k render 15k </h3>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/9f/52/96/9f5296c143d29ec1dcedaf8ea7474fac.jpg">
+                <h3>NHÌN EM ĐI LÒNG ANH NHÓI ĐAU</h3>
+                <h3>150k render 25k </h3>
+                <div class="card">
+           </div>
+                <img src="https://i.pinimg.com/736x/d5/eb/ca/d5ebcaa18e5b8a989b33f74808ec95bb.jpg">
+                <h3>MƯA ĐỢI CHỜ REMIX</h3>
+                <h3>250k render 15k </h3>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/39/0d/0d/390d0dea17a40e328a290358980e68f8.jpg">
+                <h3>ANH NHỚ EM REMIX</h3>
+                <h3>50k render 15k </h3>
+             <div class="card">
+           </div>
+                <img src="https://i.pinimg.com/736x/8c/46/87/8c468752ff4bc864a0451ea2956bae4c.jpg">
+                <h3>MERRY XMAS</h3>
+                <h3>15k render no </h3>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/d5/6c/4d/d56c4dc84815dacafa6cdbbc235fed17.jpg">
+                <h3>GIẬT GIẬT 13 PIC PASS 109</h3>
+                <h3>60k render 15k </h3>
+                <div class="card">
+           </div>
+                <img src="https://i.pinimg.com/736x/34/29/1f/34291f8919c4e5731309c4fb834421d0.jpg">
+                <h3>EM PHẢI LÀM SAO CRE D4T</h3>
+                <h3>free render 25k </h3>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- PAGE 3 (TRANG MỚI) -->
+<section id="products">
+    <div class="products">
+        <div class="grid">
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/5c/a5/e7/5ca5e7b2c08d9093f893881489edf32e.jpg">
+                <h3>HẸ HẸ</h3>
+                <p>FREE</p>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/56/59/1f/56591f3d51b25c60a5327f1863ed126d.jpg">
+                <h3>QUIT RỒI 02</h3>
+                <p></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<div class="login-modal" id="loginModal">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+    </div>
+</div>
+
+<script>
+const links=document.querySelectorAll("nav a[data-page]");
+const sections=document.querySelectorAll("section");
+const loginBtn=document.getElementById("loginBtn");
+const modal=document.getElementById("loginModal");
+
+/* menu switch */
+links.forEach(link=>{
+    link.onclick=e=>{
+        e.preventDefault();
+
+        links.forEach(l=>l.classList.remove("clicked"));
+        link.classList.add("clicked");
+
+        sections.forEach(s=>{
+            s.classList.remove("active");
+            s.style.animation="none"; // reset animation
+            s.offsetHeight; // force reflow
+        });
+
+        let target=document.getElementById(link.dataset.page);
+        target.classList.add("active");
+        target.style.animation="productsFade .9s ease";
+    };
+})
+links.forEach(link=>{
+    link.onclick=e=>{
+        e.preventDefault();
+        const page=link.getAttribute("data-page");
+        sections.forEach(section=>{
+            if(section.id===page){
+                section.classList.add("active");
+            }else{
+                section.classList.remove("active");
+            }
+        });
+    };
+});
+
+/* login popup */
+loginBtn.onclick=()=>{
+    loginBtn.classList.add("clicked");
+    modal.style.display="flex";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+</script>
+<div id="buyMenu" class="buy-menu">
+  <div class="menu-box">
+    <h4>IB FB ĐỂ MUA PROJECT<br>
+        IB ZALO ĐỂ RENDER<br>
+        ĐƯỢC XEM TRƯỚC PJ<br>
+    </h4>
+    <button onclick="goFacebook()">📘 Facebook</button>
+    <button onclick="goZalo()">💬 Zalo</button>
+    <button class="close" onclick="closeBuyMenu()">❌ Đóng</button>
+  </div>
+</div>
+<script>
+let currentImg="";
+
+document.querySelectorAll(".card").forEach(card=>{
+    if(!card.querySelector(".buy-btn")){
+        let btn=document.createElement("button");
+        btn.className="buy-btn";
+        btn.innerText="Mua ngay";
+        btn.onclick=()=>openBuyMenu(card);
+        card.appendChild(btn);
+    }
+});
+
+function openBuyMenu(card){
+    let img=card.querySelector("img");
+    currentImg=img?img.src:"";
+    document.getElementById("buyMenu").style.display="flex";
+}
+
+function closeBuyMenu(){
+    document.getElementById("buyMenu").style.display="none";
+}
+
+function goFacebook(){
+    window.open("https://www.facebook.com/mhi3uaep","_blank");
+}
+
+function goZalo(){
+    window.open("https://zalo.me/0337932805","_blank");
+}
+</script><div id="demoPopup" class="demo-popup">
+  <div class="demo-box" id="demoBox"></div>
+</div>
+<script>
+/* ===== AUTO HOT + DEMO BUTTON ===== */
+document.querySelectorAll(".card").forEach((card,i)=>{
+    
+    /* HOT */
+    if(!card.querySelector(".hot-badge")){
+        let hot=document.createElement("div");
+        hot.className="hot-badge";
+        hot.innerText="🔥 HOT";
+        card.appendChild(hot);
+    }
+    /* HOT */
+    if(!card.querySelector(".hot-badge")){
+        let hot=document.createElement("div");
+        hot.className="hot-badge";
+        hot.innerText="🔥 HOT";
+        card.appendChild(hot);
+    }
+        let buyBtn=card.querySelector(".buy-btn");
+        if(buyBtn){
+            card.insertBefore(demo,buyBtn);
+        }else{
+            card.appendChild(demo);
+        }
+    });
+
+/* ===== OPEN / CLOSE DEMO ===== */
+function openDemoVideo(src){
+    document.getElementById("demoBox").innerHTML=`
+        <video src="${src}" controls autoplay></video>
+    `;
+    document.getElementById("demoPopup").style.display="flex";
+}
+
+document.getElementById("demoPopup").onclick=e=>{
+    if(e.target.id==="demoPopup"){
+        e.target.style.display="none";
+        document.getElementById("demoBox").innerHTML="";
+    }
+};
+</script>
+</body>
+</html>
